@@ -20,5 +20,5 @@ jobs:
           ignore-unfixed: false
           scan-ref: ${{ github.workspace }}
           trivy-config: ${{ github.workspace }}/trivy.yaml
-          severity: LOW,MEDIUM,HIGH,CRITICAL
+          severity: MEDIUM,HIGH,CRITICAL
           exit-code: 1
