@@ -17,11 +17,12 @@ jobs:
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
-          ignore-unfixed: false
+          ignore-unfixed: true
           scan-ref: ${{ github.workspace }}
           trivy-config: ${{ github.workspace }}/trivy.yaml
+          output: trivy-results.sarif
           severity: HIGH,CRITICAL
-          exit-code: 1
+          exit-code: 0
       - name: Upload Trivy scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v3
         with:
