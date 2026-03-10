@@ -4,7 +4,7 @@
 
 <a href="https://github.com/sourcefuse/terraform-aws-arc-route53/releases/latest"><img src="https://img.shields.io/github/release/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge" alt="Latest Release"/></a> <a href="https://github.com/sourcefuse/terraform-aws-arc-route53/commits"><img src="https://img.shields.io/github/last-commit/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge" alt="Last Updated"/></a> ![Terraform](https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
 
-[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=sourcefuse_terraform-aws-arc-route53&token=13a2f3a3c3de5bc9caf8060148954bd0979ceab4)](https://sonarcloud.io/summary/new_code?id=sourcefuse_terraform-aws-arc-route53)
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=sourcefuse_terraform-aws-arc-route532&token=68d67a83cf0fb85ddded1ea0388d66e959abdc5e)](https://sonarcloud.io/summary/new_code?id=sourcefuse_terraform-aws-arc-route532)
 
 ---
 
@@ -156,7 +156,7 @@ To see a full example, check out the [main.tf](./example/main.tf) file in the ex
 
 ```hcl
 module "this" {
-  source = "git::https://github.com/sourcefuse/terraform-aws-refarch-<module_name>"
+  source = "git::https://github.com/sourcefuse/terraform-aws-arc-route53"
 }
 ```
 
