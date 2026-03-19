@@ -48,23 +48,23 @@ terraform destroy
 
 ## What This Tests
 
-✅ **Basic Records:**
+**Basic Records:**
 - A record: `test-a.your-domain.com`
 - CNAME record: `test-cname.your-domain.com`
 - TXT record: `test-txt.your-domain.com`
 
-✅ **Advanced Routing:**
+**Advanced Routing:**
 - Weighted routing: `test-weighted.your-domain.com` (70/30 split)
 
-✅ **Health Checks (Optional):**
+**Health Checks (Optional):**
 - Set `enable_health_checks = true` in terraform.tfvars
 
 ## Safety Features
 
-- ✅ Uses `create_zone = false` (won't create new zone)
-- ✅ Low TTL (60s) for quick testing
-- ✅ Test subdomains only (test-*.your-domain.com)
-- ✅ Easy cleanup with `terraform destroy`
+-  Uses `create_zone = false` (won't create new zone)
+-  Low TTL (60s) for quick testing
+-  Test subdomains only (test-*.your-domain.com)
+-  Easy cleanup with `terraform destroy`
 
 ## Verification
 
@@ -164,9 +164,9 @@ aws route53 list-resource-record-sets \
 
 ## Cost
 
-- ✅ No additional cost (using existing zone)
-- ✅ Health checks: $0.50/month (if enabled)
-- ✅ DNS queries: Negligible for testing
+-  No additional cost (using existing zone)
+-  Health checks: $0.50/month (if enabled)
+-  DNS queries: Negligible for testing
 
 ## Next Steps
 

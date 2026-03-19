@@ -9,8 +9,8 @@ This example demonstrates advanced Route 53 routing policies including weighted,
 - Failover routing for high availability
 - Latency-based routing for performance
 - Geolocation routing for regional content
-- **Geoproximity routing with bias control** ⭐ NEW
-- **Multivalue answer routing** ⭐ NEW
+- **Geoproximity routing with bias control**
+- **Multivalue answer routing**
 
 ## Routing Policies Demonstrated
 
@@ -26,12 +26,12 @@ Routes users to the endpoint with lowest latency from their location.
 ### Geolocation Routing
 Routes users based on their geographic location (US vs EU).
 
-### Geoproximity Routing ⭐ NEW
+### Geoproximity Routing
 Routes users based on proximity to resources with bias control:
 - Positive bias (+10) increases traffic to a region
 - Negative bias (-5) decreases traffic to a region
 
-### Multivalue Answer Routing ⭐ NEW
+### Multivalue Answer Routing
 Returns multiple healthy IP addresses for simple load balancing:
 - Up to 8 IP addresses returned
 - Only healthy endpoints included
