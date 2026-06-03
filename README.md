@@ -1,40 +1,35 @@
-![Module Structure](./static/banner.png)
-# AWS Route53 Terraform Module
+![Module Banner](./static/banner.png)
+
 # [terraform-aws-arc-route53](https://github.com/sourcefuse/terraform-aws-arc-route53)
 
-<a href="https://github.com/sourcefuse/terraform-aws-arc-route53/releases/latest"><img src="https://img.shields.io/github/release/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge" alt="Latest Release"/></a> <a href="https://github.com/sourcefuse/terraform-aws-arc-route53/commits"><img src="https://img.shields.io/github/last-commit/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge" alt="Last Updated"/></a> ![Terraform](https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
+> **Module:** `sourcefuse/arc-route53/aws`
+
+> **Registry:** [https://registry.terraform.io/modules/sourcefuse/arc-route53/aws](https://registry.terraform.io/modules/sourcefuse/arc-route53/aws)
+
+> **Category:** Networking / DNS
+
+> **Source:** [https://github.com/sourcefuse/terraform-aws-arc-route53](https://github.com/sourcefuse/terraform-aws-arc-route53)
+
+[![Latest Release](https://img.shields.io/github/release/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge)](https://github.com/sourcefuse/terraform-aws-arc-route53/releases/latest)
+[![Last Updated](https://img.shields.io/github/last-commit/sourcefuse/terraform-aws-arc-route53.svg?style=for-the-badge)](https://github.com/sourcefuse/terraform-aws-arc-route53/commits)
+![Terraform](https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
 
 [![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=sourcefuse_terraform-aws-arc-route532&token=68d67a83cf0fb85ddded1ea0388d66e959abdc5e)](https://sonarcloud.io/summary/new_code?id=sourcefuse_terraform-aws-arc-route532)
 
----
-
-# terraform-aws-module-template
-
 ## Overview
 
-A production-ready Terraform module for provisioning and managing AWS Route 53 hosted zones and DNS records with support for advanced routing policies, health checks, and alias records.
+Manages Route53 hosted zones and DNS records (A, CNAME, MX, TXT, alias) with health check associations.
 
-### Prerequisites
-Before using this module, ensure you have the following:
+## What It Does
 
-- AWS credentials configured.
-- Terraform installed.
-- A working knowledge of Terraform.
+- Public and private hosted zone creation
+- A, AAAA, CNAME, MX, TXT, NS, and alias records
+- Health check association for failover routing
+- Weighted, latency, and geolocation routing policies
+- Route53 Resolver rules and endpoints
 
-## Features
-
-- **Public and Private Hosted Zones** - Support for both public and private DNS zones
-- **Multiple Record Types** - A, AAAA, CNAME, MX, TXT, SRV, NS, PTR
-- **Alias Records** - Native support for ALB, NLB, CloudFront, S3, and other AWS services
-- **Advanced Routing Policies** - Weighted, latency-based, failover, and geolocation routing
-- **Health Checks** - HTTP/HTTPS/TCP endpoint monitoring with CloudWatch integration
-- **Multi-VPC Support** - Associate private zones with multiple VPCs
-- **Idempotent & Safe** - Conditional creation and force destroy protection
-- **Well-Architected** - Follows AWS and Terraform best practices
-
-## Usage
-
-### Basic Public Hosted Zone
+## Quickstart
 
 ```hcl
 module "tags" {
@@ -67,7 +62,6 @@ module "route53" {
   tags = module.tags.tags
 }
 ```
-
 ### Private Hosted Zone
 
 ```hcl
@@ -142,7 +136,6 @@ module "route53_failover" {
   }
 }
 ```
-
 ## Examples
 
 - [Basic Public Zone](examples/basic/) - Simple public hosted zone with A and CNAME records
@@ -159,6 +152,22 @@ module "this" {
   source = "git::https://github.com/sourcefuse/terraform-aws-arc-route53"
 }
 ```
+
+## Required Inputs
+
+| Name | Type | Description |
+|------|------|-------------|
+| `name` | `string` | Hosted zone domain name |
+## Key Outputs
+
+| Name | Description |
+|------|-------------|
+| `zone_id` | Route53 hosted zone ID |
+| `zone_arn` | Route53 hosted zone ARN |
+| `name_servers` | List of name servers |
+## Full Variable & Output Reference
+
+The complete inputs/outputs reference is auto-generated below.
 
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Requirements
@@ -282,6 +291,10 @@ By specifying this , it will bump the version and if you don't specify this in y
   ```sh
   go test -timeout  30m
   ```
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for commit conventions and development setup.
 
 ## Authors
 
